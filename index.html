@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>🇮🇹 Lavoro Italia · 45 offerte (pulizie, bar, hotel, sicurezza e altro)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fb;
+      color: #1e1e2a;
+      line-height: 1.5;
+      padding: 20px 16px;
+    }
+    .container { max-width: 1300px; margin: 0 auto; }
+
+    .italy-flag-strip {
+      display: flex; height: 6px; width: 120px; margin: 6px 0 12px; border-radius: 20px; overflow: hidden;
+    }
+    .flag-green { background: #009246; flex: 1; }
+    .flag-white { background: #ffffff; flex: 1; border-left: 1px solid #ddd; border-right: 1px solid #ddd; }
+    .flag-red { background: #ce2b37; flex: 1; }
+
+    .top-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 20px;
+    }
+    .logo-area h1 { font-size: 2.2rem; font-weight: 700; color: #0b1e33; }
+    .logo-area h1 i { color: #0066cc; margin-right: 6px; }
+    .sub { font-size: 0.95rem; color: #4a5568; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .wa-fixed-badge {
+      background: white; border-radius: 40px; padding: 6px 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid #e0e9f0;
+      display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 0.9rem;
+    }
+    .wa-fixed-badge i { color: #25D366; font-size: 1.2rem; }
+
+    .search-section {
+      background: white; border-radius: 36px; padding: 6px 6px 6px 24px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.04); display: flex; flex-wrap: wrap; align-items: center;
+      gap: 12px; margin: 28px 0 22px; border: 1px solid #eef2f6;
+    }
+    .search-box { display: flex; align-items: center; flex: 3 1 220px; color: #64748b; }
+    .search-box i { font-size: 1.2rem; margin-right: 12px; }
+    .search-box input {
+      border: none; padding: 16px 0; font-size: 1rem; width: 100%; background: transparent; outline: none;
+    }
+    .location-box {
+      display: flex; align-items: center; flex: 2 1 180px; border-left: 1px solid #dde3ed; padding-left: 18px; color: #64748b;
+    }
+    .location-box i { font-size: 1.1rem; margin-right: 12px; }
+    .location-box input { border: none; padding: 16px 0; width: 100%; background: transparent; outline: none; }
+    .search-btn {
+      background: #0b1e33; color: white; border: none; padding: 14px 32px; border-radius: 40px;
+      font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 12px rgba(11,30,51,0.15);
+    }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: 28px;
+    }
+    .filter-label { font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      background: white; border: 1px solid #dde3ed; padding: 8px 18px; border-radius: 40px;
+      font-size: 0.9rem; font-weight: 500; color: #334155; cursor: pointer; transition: 0.15s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .chip i { margin-right: 6px; color: #64748b; }
+    .chip.active { background: #0b1e33; border-color: #0b1e33; color: white; }
+    .chip.active i { color: white; }
+    .chip:hover { background: #eef2ff; border-color: #b9c7da; }
+    .reset-chip { margin-left: auto; background: transparent; border: 1px dashed #b9c7da; color: #475569; }
+
+    .results-header {
+      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px;
+    }
+    .results-header h2 { font-weight: 600; font-size: 1.5rem; color: #0b1e33; }
+    .job-count { background: #e6edf6; padding: 4px 14px; border-radius: 40px; font-weight: 500; }
+
+    .jobs-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-bottom: 40px;
+    }
+    .job-card {
+      background: white; border-radius: 24px; padding: 22px; box-shadow: 0 12px 28px -8px rgba(0,0,0,0.06);
+      border: 1px solid #edf2f9; transition: 0.2s; display: flex; flex-direction: column;
+    }
+    .job-card:hover { transform: translateY(-4px); box-shadow: 0 24px 36px -12px rgba(0,35,70,0.12); }
+    .card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .company-logo {
+      width: 48px; height: 48px; background: #f0f4fe; border-radius: 16px; display: flex;
+      align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; color: #0b1e33;
+    }
+    .job-title-section h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+    .company-name { font-weight: 500; color: #2c3e50; font-size: 0.9rem; }
+    .job-meta {
+      display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 14px 0 16px; font-size: 0.85rem; color: #44596e;
+    }
+    .job-meta span { display: flex; align-items: center; gap: 6px; }
+    .job-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tag {
+      background: #eef3fa; padding: 5px 12px; border-radius: 30px; font-size: 0.75rem;
+      font-weight: 600; color: #1f3a5f;
+    }
+    .tag.senior { background: #f9e7cf; color: #8a5a2a; }
+    .tag.breve { background: #d4edda; color: #0e5e2e; }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between; margin-top: auto;
+      border-top: 1px solid #ecf1f7; padding-top: 16px;
+    }
+    .date { font-size: 0.8rem; color: #62748c; }
+    .btn-wa {
+      background: #25D366; color: white; border: none; padding: 8px 18px; border-radius: 30px;
+      font-weight: 600; font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      transition: 0.2s; box-shadow: 0 4px 8px rgba(37,211,102,0.2);
+    }
+    .btn-wa:hover { background: #1da855; transform: scale(1.02); }
+    .btn-wa i { font-size: 1rem; }
+    .no-results { grid-column: 1/-1; text-align: center; padding: 56px; background: white; border-radius: 40px; }
+
+    .footer {
+      margin-top: 30px; padding-top: 20px; border-top: 1px solid #d9e2ec;
+      display: flex; justify-content: space-between; color: #506680; flex-wrap: wrap; gap: 10px;
+    }
+
+    @media (max-width: 650px) {
+      .search-section { padding: 12px 16px; flex-direction: column; }
+      .location-box { border-left: none; padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Top bar : logo + badge WhatsApp fixe -->
+  <div class="top-bar">
+    <div class="logo-area">
+      <h1><i class="fas fa-briefcase"></i> Lavoro<span style="font-weight:500;">Italia</span></h1>
+      <div class="sub">
+        <span>🇮🇹 Offerte per italiani · pulizie, bar, hotel, sicurezza e tanto altro</span>
+        <div class="italy-flag-strip">
+          <div class="flag-green"></div><div class="flag-white"></div><div class="flag-red"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Numéro WhatsApp fixe (non modifiable) -->
+    <div class="wa-fixed-badge">
+      <i class="fab fa-whatsapp"></i> 
+      <span>+39 377 375 2539</span>
+    </div>
+  </div>
+
+  <!-- Ricerca -->
+  <div class="search-section">
+    <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Cerca per titolo, azienda..."></div>
+    <div class="location-box"><i class="fas fa-map-pin"></i><input type="text" id="locationInput" placeholder="Città, regione o 'Remoto'"></div>
+    <button class="search-btn" id="searchButton"><i class="fas fa-arrow-right"></i> Cerca</button>
+  </div>
+
+  <!-- Filtri -->
+  <div class="filter-bar">
+    <div class="filter-label"><i class="fas fa-sliders-h"></i> Filtra per:</div>
+    <div class="filter-chips">
+      <div class="chip active" data-filter="tutti"><i class="fas fa-list"></i> Tutti</div>
+      <div class="chip" data-filter="Tempo pieno"><i class="fas fa-clock"></i> Tempo pieno</div>
+      <div class="chip" data-filter="Part-time"><i class="fas fa-calendar-alt"></i> Part-time</div>
+      <div class="chip" data-filter="Remoto"><i class="fas fa-laptop-house"></i> Remoto</div>
+      <div class="chip" data-filter="Breve termine"><i class="fas fa-hourglass-half"></i> Breve termine</div>
+      <div class="chip" data-filter="Per pensionati"><i class="fas fa-user-check"></i> Pensionati</div>
+      <div class="chip" data-filter="Stage"><i class="fas fa-graduation-cap"></i> Stage</div>
+    </div>
+    <div class="chip reset-chip" id="resetFilters"><i class="fas fa-undo-alt"></i> Azzera</div>
+  </div>
+
+  <!-- Risultati -->
+  <div class="results-header">
+    <h2><i class="fas fa-bullhorn" style="color:#009246;"></i> 45 offerte in evidenza</h2>
+    <span class="job-count" id="visibleCount">… annunci</span>
+  </div>
+
+  <!-- Griglia offerte -->
+  <div id="jobsGrid" class="jobs-grid"></div>
+
+  <div class="footer">
+    <div>🇮🇹 LavoroItalia · Pulizie, bar, hotel, sicurezza e molto altro</div>
+    <div><i class="fab fa-whatsapp"></i> Contattaci: +39 377 375 2539</div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    // ---------- NUMERO WHATSAPP FISSO (non modificabile) ----------
+    const WHATSAPP_NUMBER = "393773752539"; // senza + nel link wa.me
+    const waBaseLink = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+    // ---------- 45 OFFERTE (SOLO 2 INFORMATICA) CON PULIZIE, BAR, HOTEL, GESTORE, SICUREZZA ----------
+    const jobsData = [
+      // 2 offerte informatica
+      { id:1, titolo:"Sviluppatore Web Junior", azienda:"Tech Solutions", luogo:"Milano", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"HTML, CSS, JavaScript base. Ottima opportunità per iniziare.", data:"2026-04-10", logo:"TS", perPensionati:false },
+      { id:2, titolo:"Helpdesk Informatico", azienda:"AssistenzaPC", luogo:"Roma", tipo:"Part-time", categoria:"Part-time", descrizione:"Supporto tecnico di primo livello, orario flessibile.", data:"2026-04-09", logo:"AP", perPensionati:false },
+
+      // --- PULIZIE (nettoyage) ---
+      { id:3, titolo:"Addetto/a pulizie camere", azienda:"Hotel Splendid", luogo:"Rimini", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Pulizia camere e aree comuni, turni anche weekend.", data:"2026-04-08", logo:"HS", perPensionati:false },
+      { id:4, titolo:"Addetto/a pulizie uffici", azienda:"Pulizie Express", luogo:"Genova", tipo:"Part-time", categoria:"Part-time", descrizione:"2 ore al giorno, prima dell'apertura uffici.", data:"2026-04-07", logo:"PE", perPensionati:false },
+      { id:5, titolo:"Aiuto pulizie scale condominiali", azienda:"Amministrazione Stabile", luogo:"Milano", tipo:"Part-time", categoria:"Part-time", descrizione:"6 ore a settimana, orario flessibile.", data:"2026-04-06", logo:"AS", perPensionati:false },
+      { id:6, titolo:"Pulitore/pulitrice vetrine", azienda:"Servizi Commerciali", luogo:"Firenze", tipo:"Breve termine", categoria:"Breve termine", descrizione:"Contratto 2 mesi, orario mattutino.", data:"2026-04-05", logo:"SC", perPensionati:false },
+
+      // --- BAR / RISTORAZIONE ---
+      { id:7, titolo:"Barista", azienda:"Caffè Centrale", luogo:"Bologna", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Preparazione caffè e cappuccini, gestione cassa.", data:"2026-04-04", logo:"CC", perPensionati:false },
+      { id:8, titolo:"Barista part-time", azienda:"Bar Sport", luogo:"Torino", tipo:"Part-time", categoria:"Part-time", descrizione:"Turni 15-20 ore, preferibile esperienza.", data:"2026-04-03", logo:"BS", perPensionati:false },
+      { id:9, titolo:"Aiuto barista weekend", azienda:"Pasticceria Dolce Vita", luogo:"Napoli", tipo:"Breve termine", categoria:"Breve termine", descrizione:"Sabato e domenica, 8 ore al giorno.", data:"2026-04-02", logo:"DV", perPensionati:false },
+      { id:10, titolo:"Cameriere/a di sala", azienda:"Ristorante da Mario", luogo:"Verona", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Servizio ai tavoli, ottima conoscenza italiano.", data:"2026-04-01", logo:"RM", perPensionati:false },
+
+      // --- HOTEL / ACCOGLIENZA ---
+      { id:11, titolo:"Receptionist hotel", azienda:"Grand Hotel Milano", luogo:"Milano", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Check-in/out, assistenza clienti, inglese base.", data:"2026-03-31", logo:"GH", perPensionati:false },
+      { id:12, titolo:"Portiere notturno", azienda:"Hotel Riviera", luogo:"Roma", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Turno notturno, accoglienza ospiti.", data:"2026-03-30", logo:"HR", perPensionati:false },
+      { id:13, titolo:"Addetto/a colazioni", azienda:"B&B Casa Mia", luogo:"Firenze", tipo:"Part-time", categoria:"Part-time", descrizione:"Preparazione buffet, 7:00-11:00.", data:"2026-03-29", logo:"CM", perPensionati:false },
+      { id:14, titolo:"Facchino / aiuto facchinaggio", azienda:"Hotel Palace", luogo:"Venezia", tipo:"Breve termine", categoria:"Breve termine", descrizione:"Stagione estiva, gestione bagagli.", data:"2026-03-28", logo:"HP", perPensionati:false },
+
+      // --- GESTORE / RESPONSABILE ---
+      { id:15, titolo:"Gestore punto vendita", azienda:"Market Alimentari", luogo:"Bari", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Coordinamento turni, ordini, gestione personale.", data:"2026-03-27", logo:"MA", perPensionati:false },
+      { id:16, titolo:"Responsabile di sala", azienda:"Ristorante Pizzeria", luogo:"Palermo", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Gestione camerieri, contatto con clientela.", data:"2026-03-26", logo:"RP", perPensionati:false },
+      { id:17, titolo:"Store manager (abbigliamento)", azienda:"Moda Giovane", luogo:"Milano", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Gestione negozio, obiettivi di vendita.", data:"2026-03-25", logo:"MG", perPensionati:false },
+      { id:18, titolo:"Assistente gestore bar", azienda:"Bar Centrale", luogo:"Torino", tipo:"Part-time", categoria:"Part-time", descrizione:"Supporto nella gestione quotidiana.", data:"2026-03-24", logo:"BC", perPensionati:false },
+
+      // --- SICUREZZA ---
+      { id:19, titolo:"Guardia giurata", azienda:"Istituto di Vigilanza", luogo:"Roma", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Controllo accessi, porto d'armi preferibile.", data:"2026-03-23", logo:"IV", perPensionati:false },
+      { id:20, titolo:"Addetto/a sicurezza (portineria)", azienda:"Centro Commerciale", luogo:"Bologna", tipo:"Part-time", categoria:"Part-time", descrizione:"Sorveglianza ingressi, 20 ore settimanali.", data:"2026-03-22", logo:"CC", perPensionati:false },
+      { id:21, titolo:"Guardiano notturno", azienda:"Azienda Privata", luogo:"Napoli", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Sorveglianza capannone, turno notturno.", data:"2026-03-21", logo:"AP", perPensionati:false },
+      { id:22, titolo:"Addetto sicurezza eventi", azienda:"Eventi Sicuri", luogo:"Firenze", tipo:"Breve termine", categoria:"Breve termine", descrizione:"Controllo accessi per concerti e fiere.", data:"2026-03-20", logo:"ES", perPensionati:false },
+
+      // --- Tempo pieno (altro) ---
+      { id:23, titolo:"Operaio/a di produzione", azienda:"Fabbrica Metalmeccanica", luogo:"Torino", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Turni su 3, esperienza preferibile.", data:"2026-03-19", logo:"FM", perPensionati:false },
+      { id:24, titolo:"Autista patente C", azienda:"Trasporti Nazionali", luogo:"Verona", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Consegne su tutto il territorio nazionale.", data:"2026-03-18", logo:"TN", perPensionati:false },
+      { id:25, titolo:"Segretario/a amministrativo", azienda:"Studio Legale", luogo:"Bari", tipo:"Tempo pieno", categoria:"Tempo pieno", descrizione:"Gestione agenda, pratiche, conoscenza pacchetto Office.", data:"2026-03-17", logo:"SL", perPensionati:false },
+
+      // --- Part-time vari ---
+      { id:26, titolo:"Commesso/a di negozio", azienda:"Libreria Mondadori", luogo:"Milano", tipo:"Part-time", categoria:"Part-time", descrizione:"Vendita assistita, riordino scaffali.", data:"2026-03-16", logo:"LM", perPensionati:false },
+      { id:27, titolo:"Istruttore/trice di nuoto", azienda:"Piscina Comunale", luogo:"Palermo", tipo:"Part-time", categoria:"Part-time", descrizione:"Corsi per bambini e adulti, brevetto richiesto.", data:"2026-03-15", logo:"PC", perPensionati:false },
+      { id:28, titolo:"Baby sitter pomeridiana", azienda:"Famiglia privata", luogo:"Firenze", tipo:"Part-time", categoria:"Part-time", descrizione:"Bambini 5 e 8 anni, 15:00-19:00.", data:"2026-03-14", logo:"FP", perPensionati:false },
+      { id:29, titolo:"Addetto/a mensa scolastica", azienda:"Comune di Torino", luogo:"Torino", tipo:"Part-time", categoria:"Part-time", descrizione:"Servizio pranzo, 3 ore al giorno.", data:"2026-03-13", logo:"CT", perPensionati:false },
+
+      // --- Remoto ---
+      { id:30, titolo:"Addetto/a call center inbound", azienda:"Customer Care Italia", luogo:"Remoto", tipo:"Remoto", categoria:"Remoto", descrizione:"Rispondere a chiamate clienti, formazione a distanza.", data:"2026-03-12", logo:"CC", perPensionati:false },
+      { id:31, titolo:"Traduttore/trice EN>IT", azienda:"Agenzia Traduzioni", luogo:"Remoto", tipo:"Remoto", categoria:"Remoto", descrizione:"Traduzione documenti tecnici, partita IVA.", data:"2026-03-11", logo:"AT", perPensionati:false },
+      { id:32, titolo:"Social Media Manager (freelance)", azienda:"Agenzia Digital", luogo:"Remoto", tipo:"Remoto", categoria:"Remoto", descrizione:"Gestione pagine Instagram/Facebook, 10 ore/sett.", data:"2026-03-10", logo:"AD", perPensionati:false },
+
+      // --- Breve termine / stagionali ---
+      { id:33, titolo:"Cameriere/a stagione balneare", azienda:"Lido Sabbia d'Oro", luogo:"Rimini", tipo:"Breve termine", categoria:"Breve termine", descrizione:"Giugno-Settembre, vitto e alloggio.", data:"2026-03-09", logo:"LS", perPensionati:false },
+      { id:34, titolo:"Bagnino/a", azienda:"Stabilimento Miramare", luogo:"Jesolo", tipo:"Breve termine", categoria:"Breve termine", descrizione:"Brevetto di salvataggio, contratto 3 mesi.", data:"2026-03-08", logo:"SM", perPensionati:false },
+      { id:35, titolo:"Animatore/trice villaggio", azienda:"Happy Village", luogo:"Sardegna", tipo:"Breve termine", categoria:"Breve termine", descrizione:"Attività per adulti e bambini, vitto e alloggio.", data:"2026-03-07", logo:"HV", perPensionati:false },
+      { id:36, titolo:"Rider consegne cibo", azienda:"FoodExpress", luogo:"Milano", tipo:"Breve termine", categoria:"Breve termine", descrizione:"Contratto 2 mesi, mezzo proprio.", data:"2026-03-06", logo:"FE", perPensionati:false },
+      { id:37, titolo:"Addetto/a vendemmia", azienda:"Cantina Toscana", luogo:"Chianti", tipo:"Breve termine", categoria:"Breve termine", descrizione:"Settembre-Ottobre, anche prima esperienza.", data:"2026-03-05", logo:"CT", perPensionati:false },
+
+      // --- Per pensionati / senior (molte offerte) ---
+      { id:38, titolo:"Portiere condominiale", azienda:"Residenze Verdi", luogo:"Torino", tipo:"Per pensionati", categoria:"Per pensionati", descrizione:"4 ore al giorno, ideale per integrazione reddito.", data:"2026-03-04", logo:"RV", perPensionati:true },
+      { id:39, titolo:"Guardiano museo (over 60)", azienda:"Museo Civico", luogo:"Bologna", tipo:"Per pensionati", categoria:"Per pensionati", descrizione:"Accoglienza visitatori, 20h/sett.", data:"2026-03-03", logo:"MC", perPensionati:true },
+      { id:40, titolo:"Aiuto giardiniere senior", azienda:"Giardini Reali", luogo:"Napoli", tipo:"Per pensionati", categoria:"Per pensionati", descrizione:"Mansioni leggere, 3 giorni a settimana.", data:"2026-03-02", logo:"GR", perPensionati:true },
+      { id:41, titolo:"Assistente biblioteca", azienda:"Biblioteca Comunale", luogo:"Palermo", tipo:"Per pensionati", categoria:"Per pensionati", descrizione:"Prestiti e catalogazione, orario flessibile.", data:"2026-03-01", logo:"BC", perPensionati:true },
+      { id:42, titolo:"Autista accompagnatore", azienda:"Coop Sociale", luogo:"Milano", tipo:"Per pensionati", categoria:"Per pensionati", descrizione:"Trasporto anziani e disabili, patente B.", data:"2026-02-28", logo:"CS", perPensionati:true },
+
+      // --- Stage ---
+      { id:43, titolo:"Stage Amministrazione", azienda:"Ufficio Commerciale", luogo:"Bologna", tipo:"Stage", categoria:"Stage", descrizione:"Contabilità base, rimborso spese.", data:"2026-02-27", logo:"UC", perPensionati:false },
+      { id:44, titolo:"Stage Marketing", azienda:"Agenzia Pubblicitaria", luogo:"Firenze", tipo:"Stage", categoria:"Stage", descrizione:"Supporto campagne, 6 mesi.", data:"2026-02-26", logo:"AP", perPensionati:false },
+      { id:45, titolo:"Stage Grafico", azienda:"Studio Creativo", luogo:"Napoli", tipo:"Stage", categoria:"Stage", descrizione:"Photoshop, Illustrator, possibilità di assunzione.", data:"2026-02-25", logo:"SC", perPensionati:false }
+    ];
+
+    // DOM
+    const grid = document.getElementById('jobsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const locationInput = document.getElementById('locationInput');
+    const searchBtn = document.getElementById('searchButton');
+    const filterChips = document.querySelectorAll('.chip[data-filter]');
+    const resetBtn = document.getElementById('resetFilters');
+    const visibleCountSpan = document.getElementById('visibleCount');
+
+    let currentFilter = 'tutti';
+    let searchTerm = '';
+    let locationTerm = '';
+
+    function filterJobs() {
+      return jobsData.filter(job => {
+        if (currentFilter !== 'tutti' && job.categoria !== currentFilter) return false;
+        if (searchTerm.trim()) {
+          const t = searchTerm.trim().toLowerCase();
+          const match = job.titolo.toLowerCase().includes(t) || job.azienda.toLowerCase().includes(t) || job.descrizione.toLowerCase().includes(t);
+          if (!match) return false;
+        }
+        if (locationTerm.trim()) {
+          if (!job.luogo.toLowerCase().includes(locationTerm.trim().toLowerCase())) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderJobs() {
+      const filtered = filterJobs();
+      visibleCountSpan.textContent = `${filtered.length} annunci`;
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="no-results"><i class="fas fa-search" style="font-size:2rem;opacity:0.5;"></i><br>Nessuna offerta corrisponde ai criteri.</div>`;
+        return;
+      }
+      let html = '';
+      filtered.forEach(job => {
+        const dataObj = new Date(job.data);
+        const dataIta = dataObj.toLocaleDateString('it-IT', {day:'2-digit', month:'short'});
+        let tipoIcon = 'fa-briefcase';
+        if (job.tipo.includes('Remoto')) tipoIcon = 'fa-laptop-house';
+        else if (job.tipo.includes('Part-time')) tipoIcon = 'fa-calendar-alt';
+        else if (job.tipo.includes('Breve')) tipoIcon = 'fa-hourglass-half';
+        else if (job.categoria === 'Per pensionati') tipoIcon = 'fa-user-check';
+        else if (job.tipo.includes('Stage')) tipoIcon = 'fa-graduation-cap';
+
+        let extraTags = '';
+        if (job.perPensionati) extraTags += '<span class="tag senior"><i class="fas fa-user-check"></i> Pensionati</span>';
+        if (job.categoria === 'Breve termine') extraTags += '<span class="tag breve"><i class="fas fa-hourglass"></i> Breve termine</span>';
+
+        html += `
+          <div class="job-card">
+            <div class="card-header">
+              <div class="company-logo">${job.logo}</div>
+              <div class="job-title-section">
+                <h3>${job.titolo}</h3>
+                <div class="company-name"><i class="fas fa-building"></i> ${job.azienda}</div>
+              </div>
+            </div>
+            <div class="job-meta">
+              <span><i class="fas fa-map-marker-alt"></i> ${job.luogo}</span>
+              <span><i class="fas ${tipoIcon}"></i> ${job.tipo}</span>
+            </div>
+            <div class="job-tags">
+              <span class="tag"><i class="far fa-file-alt"></i> ${job.descrizione.substring(0,38)}…</span>
+              ${extraTags}
+            </div>
+            <div class="card-footer">
+              <span class="date"><i class="far fa-calendar"></i> ${dataIta}</span>
+              <button class="btn-wa wa-dettagli" data-jobtitolo="${job.titolo}" data-jobazienda="${job.azienda}" data-jobluogo="${job.luogo}">
+                <i class="fab fa-whatsapp"></i> Dettagli
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      grid.innerHTML = html;
+
+      document.querySelectorAll('.wa-dettagli').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const titolo = this.dataset.jobtitolo || 'Offerta';
+          const azienda = this.dataset.jobazienda || '';
+          const luogo = this.dataset.jobluogo || '';
+          const message = `Ciao, sono interessato all'offerta: *${titolo}* presso ${azienda} (${luogo}). Vorrei maggiori informazioni.`;
+          const encodedMsg = encodeURIComponent(message);
+          window.open(`${waBaseLink}?text=${encodedMsg}`, '_blank');
+        });
+      });
+    }
+
+    function updateActiveChip() {
+      filterChips.forEach(chip => chip.classList.toggle('active', chip.dataset.filter === currentFilter));
+    }
+
+    function refresh() {
+      renderJobs();
+      updateActiveChip();
+    }
+
+    searchBtn.addEventListener('click', ()=>{
+      searchTerm = searchInput.value;
+      locationTerm = locationInput.value;
+      refresh();
+    });
+    [searchInput, locationInput].forEach(i => i.addEventListener('keypress', e => { if(e.key==='Enter'){ searchTerm = searchInput.value; locationTerm = locationInput.value; refresh(); }}));
+    filterChips.forEach(chip => chip.addEventListener('click', ()=>{
+      currentFilter = chip.dataset.filter;
+      refresh();
+    }));
+    resetBtn.addEventListener('click', ()=>{
+      currentFilter = 'tutti';
+      searchInput.value = locationInput.value = '';
+      searchTerm = locationTerm = '';
+      refresh();
+    });
+
+    let timer;
+    function live() {
+      clearTimeout(timer);
+      timer = setTimeout(()=>{
+        searchTerm = searchInput.value;
+        locationTerm = locationInput.value;
+        refresh();
+      }, 350);
+    }
+    searchInput.addEventListener('input', live);
+    locationInput.addEventListener('input', live);
+
+    refresh();
+  })();
+</script>
+</body>
+</html>
